@@ -1,0 +1,126 @@
+/* Style calme. Police : pile système (aucun appel à Google Fonts). */
+:root {
+  --fond: #FBF8F3;
+  --texte: #2B2A33;
+  --texte-doux: #5A5864;
+  --accent: #3E6B5A;
+  --conflit: #A4472F;
+  --trait: rgba(43, 42, 51, 0.22);
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--fond);
+  color: var(--texte);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.entete { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px 0; max-width: 640px; margin: 0 auto; }
+h1 { font-size: 1.4rem; margin: 0; }
+h2 { font-size: 1.3rem; }
+h3 { font-size: 1.05rem; margin-top: 1.6em; }
+main { max-width: 640px; margin: 0 auto; padding: 0 12px 24px; }
+.accroche { color: var(--texte-doux); margin: 4px 4px 12px; }
+.cache-visuel { position: absolute; left: -9999px; }
+select { font: inherit; padding: 6px 8px; border: 1px solid var(--texte-doux); border-radius: 8px; background: #fff; color: var(--texte); min-height: 40px; }
+
+.regles { margin: 0 4px 12px; color: var(--texte-doux); }
+.regles summary { cursor: pointer; padding: 6px 0; color: var(--accent); font-weight: 600; }
+.regles li { margin-bottom: 4px; }
+
+.info-jour { margin: 8px 4px 4px; color: var(--texte-doux); }
+.onglets { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 4px 10px; }
+.onglet { font: inherit; min-height: 40px; min-width: 44px; padding: 4px 10px; border-radius: 20px; border: 1px solid var(--texte-doux); background: #fff; color: var(--texte); cursor: pointer; }
+.onglet[aria-current="true"] { background: var(--accent); color: #fff; border-color: var(--accent); }
+.onglet.fait::after { content: " \2713"; }
+
+/* La grille : cases de 58 px au maximum ; à 360 px de large : 36 px (9x9), 33 px (10x10). */
+.plateau-conteneur { margin: 0 -12px; overflow-x: auto; display: flex; justify-content: center; padding: 2px 0 6px; }
+.grille { --cell: clamp(30px, calc((100vw - 30px) / var(--n)), 58px); display: inline-block; border-radius: 4px; }
+.ligne { display: flex; }
+.grille { touch-action: none; }
+.case {
+  position: relative; width: var(--cell); height: var(--cell); padding: 0; margin: 0;
+  display: flex; align-items: center; justify-content: center;
+  border: 0; border-top: 1px solid var(--trait); border-left: 1px solid var(--trait);
+  color: var(--texte); font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent;
+  touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+}
+/* Traits épais entre deux zones différentes (aide en plus de la couleur et du motif) */
+.case.bh { border-top: 3px solid var(--texte); }
+.case.bg { border-left: 3px solid var(--texte); }
+.case.bb { border-bottom: 3px solid var(--texte); }
+.case.bd { border-right: 3px solid var(--texte); }
+.case:focus-visible { outline: 3px solid var(--accent); outline-offset: -4px; z-index: 2; }
+.case[aria-disabled="true"] { cursor: default; }
+
+/* 9 couleurs douces (6 de la palette + 3 de plus) et 9 motifs */
+.reg0 { background-color: #CFE3CF; }
+.reg1 { background-color: #F2E3C6; background-image: radial-gradient(rgba(43,42,51,.30) 1.3px, transparent 1.7px); background-size: 8px 8px; }
+.reg2 { background-color: #CFE0F0; background-image: repeating-linear-gradient(45deg, rgba(43,42,51,.20) 0 2px, transparent 2px 7px); }
+.reg3 { background-color: #E0D6F0; background-image: repeating-linear-gradient(0deg, rgba(43,42,51,.20) 0 2px, transparent 2px 7px); }
+.reg4 { background-color: #F0D2C4; background-image: repeating-linear-gradient(90deg, rgba(43,42,51,.20) 0 2px, transparent 2px 7px); }
+.reg5 { background-color: #C9ECE4; background-image: repeating-linear-gradient(0deg, rgba(43,42,51,.17) 0 1px, transparent 1px 8px), repeating-linear-gradient(90deg, rgba(43,42,51,.17) 0 1px, transparent 1px 8px); }
+.reg6 { background-color: #F3CFDC; background-image: conic-gradient(rgba(43,42,51,.17) 25%, transparent 0 50%, rgba(43,42,51,.17) 0 75%, transparent 0); background-size: 12px 12px; }
+.reg7 { background-color: #EEE9B0; background-image: repeating-linear-gradient(-45deg, rgba(43,42,51,.20) 0 2px, transparent 2px 7px); }
+.reg8 { background-color: #D8DCE6; background-image: radial-gradient(rgba(43,42,51,.28) 2.6px, transparent 3px); background-size: 14px 14px; }
+
+.croix { font-size: calc(var(--cell) * 0.5); line-height: 1; color: #3A3944; font-weight: 700; }
+.galet {
+  width: 58%; height: 58%; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #5B5A68, #2B2A33 70%);
+  border: 2px solid #FBF8F3; box-shadow: 0 2px 4px rgba(0,0,0,.35);
+}
+/* Conflit : anneau doux autour de la case et du galet */
+.case.conflit { box-shadow: inset 0 0 0 3px var(--conflit); }
+.case.conflit .galet { border-color: #F6D5CC; box-shadow: 0 0 0 2px var(--conflit); }
+
+.alerte { min-height: 1.5em; margin: 6px 8px; color: var(--conflit); font-size: .95rem; text-align: center; }
+.actions { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin: 4px 0 8px; }
+.btn { font: inherit; font-weight: 600; min-height: 44px; padding: 8px 20px; border-radius: 22px; border: 2px solid var(--accent); background: var(--accent); color: #fff; cursor: pointer; }
+.btn:hover { filter: brightness(1.08); }
+.btn:focus-visible { outline: 3px solid var(--texte); outline-offset: 2px; }
+.btn-discret { background: transparent; color: var(--accent); }
+.victoire { margin: 8px 4px; padding: 14px 16px; background: #E8F1EC; border-radius: 14px; text-align: center; }
+.victoire p { margin: 0 0 10px; font-weight: 600; }
+.note { color: var(--texte-doux); font-size: .95rem; margin: 8px 4px; }
+.fin { margin: 12px 4px; padding: 6px 8px 8px; }
+.fin .btn { margin: 4px 0; }
+.placeholder { padding: 12px; border: 2px dashed var(--conflit); border-radius: 10px; color: var(--texte); background: #fff; }
+#tally-conteneur iframe { width: 100%; height: 1060px; border: 0; }
+@media (min-width: 600px) { #tally-conteneur iframe { height: 580px; } }
+.pied { max-width: 640px; margin: 0 auto; padding: 8px 16px 28px; color: var(--texte-doux); font-size: .9rem; text-align: center; }
+.pied a, .note a { color: var(--accent); }
+.confidentialite { text-align: left; overflow-wrap: anywhere; }
+.confidentialite summary { cursor: pointer; padding: 8px 0; text-align: center; font-weight: 600; }
+.offres { margin: 24px 4px 8px; padding: 14px 14px 10px; background: #fff; border: 1px solid var(--trait); border-radius: 14px; }
+.offres h2 { margin: 6px 4px 0; }
+.pastille { display: inline-block; margin: 0 4px; padding: 2px 10px; border-radius: 12px; background: #F2E3C6; font-size: .85rem; font-weight: 600; }
+.offres ul { list-style: none; margin: 0; padding: 0; }
+.offres li { padding: 10px 4px; border-top: 1px solid var(--trait); }
+.offres li p { margin: 0 0 8px; }
+.offres .btn { width: 100%; }
+.offres li p span { display: block; }
+.offres li.offre-phare { border: 2px solid var(--accent); border-radius: 12px; padding: 10px; margin-bottom: 8px; }
+.offres .mention { margin: 0 0 4px; color: var(--accent); font-size: .85rem; font-weight: 700; }
+.msg-offre { margin-top: 6px; padding: 10px 14px; background: #E8F1EC; border-radius: 14px; }
+.msg-offre h3 { margin: 0 0 4px; }
+.msg-offre p { margin: 0; }
+[hidden] { display: none !important; }
+@media (prefers-reduced-motion: no-preference) {
+  .case { transition: background-color .15s; }
+}
+
+/* Onglets du jour (Facile, Moyen, Difficile) et mention de test */
+.onglet { text-transform: capitalize; }
+.mention { margin: 0 4px 8px; font-size: .85rem; color: var(--texte-doux); }
+
+/* Bandeau de consentement : dans la page, au-dessus du jeu, pour ne jamais masquer la grille. */
+.bandeau { box-sizing: border-box; margin: 0 0 8px; padding: 8px 12px 10px; background: #fff; border: 2px solid var(--accent); border-radius: 10px; font-size: .8rem; line-height: 1.35; }
+.bandeau p { margin: 0 auto 4px; max-width: 560px; }
+.bandeau details { margin: 0 auto 6px; max-width: 560px; }
+.bandeau-boutons { display: flex; gap: 10px; max-width: 560px; margin: 0 auto; }
+.bandeau-boutons .btn { flex: 1 1 0; margin: 0; }
+.confidentialite { overflow-wrap: anywhere; }

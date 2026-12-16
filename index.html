@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Galetto</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="entete">
+    <h1 data-i18n="title">Galetto</h1>
+    <label class="langue">
+      <span class="cache-visuel" data-i18n="lang_label">Langue</span>
+      <select id="langue">
+        <option value="fr">FR</option>
+        <option value="en">EN</option>
+      </select>
+    </label>
+  </header>
+
+  <section id="bandeau-mesure" class="bandeau" aria-labelledby="bandeau-titre" hidden>
+    <p id="bandeau-titre"><strong data-i18n="consent_mesure_titre"></strong></p>
+    <p><span data-i18n="consent_mesure_court"></span> <a href="#confidentialite" data-i18n="privacy_link"></a></p>
+    <details>
+      <summary data-i18n="consent_mesure_plus"></summary>
+      <p data-i18n="consent_mesure_text"></p>
+    </details>
+    <div class="bandeau-boutons">
+      <button id="btn-mesure-oui" class="btn" type="button" data-i18n="consent_mesure_yes"></button>
+      <button id="btn-mesure-non" class="btn" type="button" data-i18n="consent_mesure_no"></button>
+    </div>
+  </section>
+  <main>
+    <p class="accroche" data-i18n="tagline"></p>
+    <p class="mention" data-i18n="test_mention"></p>
+    <noscript><p data-i18n="noscript">Cette page a besoin de JavaScript.</p></noscript>
+
+    <details class="regles">
+      <summary data-i18n="rules_title"></summary>
+      <ul>
+        <li data-i18n="rules_1"></li>
+        <li data-i18n="rules_2"></li>
+        <li data-i18n="rules_3"></li>
+        <li data-i18n="rules_4"></li>
+      </ul>
+    </details>
+
+    <!-- Écran des puzzles -->
+    <section id="ecran-puzzle">
+      <p id="info-jour" class="info-jour"></p>
+      <div id="onglets" class="onglets" role="group"></div>
+      <div class="plateau-conteneur"><div id="grille" class="grille" role="grid"></div></div>
+      <p id="alerte" class="alerte" role="status" aria-live="polite"></p>
+      <div class="actions">
+        <button id="btn-effacer" class="btn btn-discret" type="button" data-i18n="clear"></button>
+        <button id="btn-fin" class="btn btn-discret" type="button" data-i18n="see_end" hidden></button>
+      </div>
+      <div id="victoire" class="victoire" role="status" aria-live="polite" hidden>
+        <p id="victoire-texte"></p>
+        <button id="btn-suivant" class="btn" type="button"></button>
+      </div>
+      <p id="boucle" class="note" hidden data-i18n="loop_note"></p>
+    </section>
+
+    <!-- Écran de fin -->
+    <section id="ecran-fin" class="fin" hidden>
+      <h2 data-i18n="end_title"></h2>
+      <p data-i18n="end_text"></p>
+    </section>
+
+    <!-- Offres en préparation (faux boutons) : dès le 3e puzzle résolu et sur l'écran de fin -->
+    <section id="offres" class="offres" aria-labelledby="offres-titre" hidden>
+      <p class="pastille" data-i18n="offre_pastille"></p>
+      <h2 id="offres-titre" data-i18n="offre_titre"></h2>
+      <p class="note" data-i18n="offre_intro"></p>
+      <ul>
+        <li class="offre-phare">
+          <p class="mention" data-i18n="offre_complet_mention"></p>
+          <p id="desc-complet"><strong data-i18n="offre_complet_nom"></strong><span data-i18n="offre_complet_desc"></span></p>
+          <button id="btn-offre-complet" class="btn" type="button" aria-describedby="desc-complet"></button>
+        </li>
+        <li>
+          <p id="desc-detente"><strong data-i18n="offre_detente_nom"></strong><span data-i18n="offre_detente_desc"></span></p>
+          <button id="btn-offre-detente" class="btn btn-discret" type="button" aria-describedby="desc-detente"></button>
+        </li>
+        <li>
+          <p id="desc-expert"><strong data-i18n="offre_expert_nom"></strong><span data-i18n="offre_expert_desc"></span></p>
+          <button id="btn-offre-expert" class="btn btn-discret" type="button" aria-describedby="desc-expert"></button>
+        </li>
+        <li>
+          <p id="desc-archives"><strong data-i18n="offre_archives_nom"></strong><span data-i18n="offre_archives_desc"></span></p>
+          <button id="btn-offre-archives" class="btn btn-discret" type="button" aria-describedby="desc-archives"></button>
+        </li>
+      </ul>
+      <div id="msg-offre" class="msg-offre" role="status" aria-live="polite" hidden>
+        <h3 data-i18n="offre_msg_titre"></h3>
+        <p id="msg-offre-texte"></p>
+      </div>
+    </section>
+
+    <section id="bloc-mail" class="fin" hidden>
+      <h3 data-i18n="end_mail_title"></h3>
+      <button id="btn-mail" class="btn btn-discret" type="button" data-i18n="end_mail_btn"></button>
+      <div id="zone-mail" hidden>
+        <p class="note"><span id="consentement"></span> <span data-i18n="consent_details"></span>
+          <a href="#confidentialite" data-i18n="privacy_link"></a>.</p>
+        <div id="tally-conteneur"></div>
+        <p id="mail-merci" class="note" role="status" aria-live="polite" hidden data-i18n="mail_thanks"></p>
+      </div>
+    </section>
+
+    <p id="p-retour" class="fin" hidden><button id="btn-retour" class="btn btn-discret" type="button" data-i18n="back_puzzles"></button></p>
+  </main>
+
+  <!-- Bandeau de consentement à la mesure (D-70) : rien ne part avant « Accepter » -->
+
+  <footer class="pied">
+    <p><span data-i18n="footer_info"></span> <a href="#confidentialite" data-i18n="privacy_link"></a></p>
+    <details id="confidentialite" class="confidentialite">
+      <summary data-i18n="privacy_link"></summary>
+      <p data-i18n="priv_who"></p>
+      <p data-i18n="priv_nocookie"></p>
+      <p data-i18n="priv_stats"></p>
+      <p data-i18n="priv_stats_who"></p>
+      <p id="etat-choix" role="status"></p>
+      <p><button id="btn-choix" class="btn btn-discret" type="button"></button></p>
+      <p data-i18n="priv_device"></p>
+      <p data-i18n="priv_host"></p>
+      <p data-i18n="priv_mail"></p>
+      <ul>
+        <li data-i18n="priv_mail_1"></li>
+        <li data-i18n="priv_mail_2"></li>
+        <li data-i18n="priv_mail_3"></li>
+        <li data-i18n="priv_mail_4"></li>
+        <li data-i18n="priv_mail_5"></li>
+        <li data-i18n="priv_mail_6"></li>
+      </ul>
+      <p data-i18n="priv_buy"></p>
+    </details>
+  </footer>
+
+  <script src="i18n.js"></script>
+  <script src="puzzles.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
